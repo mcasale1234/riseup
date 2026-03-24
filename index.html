@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rise — your life, one dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Mono:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Mono:wght@400&display=swap" rel="stylesheet"></noscript>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0e;
+  --surface:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.08);
+  --rose:#e8637a;
+  --rose-light:#f0849a;
+  --rose-dim:rgba(232,99,122,0.12);
+  --green:#6ee7b7;
+  --text:#f0ebe4;
+  --muted:#8a8a9a;
+  --dim:#5a5a6a;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth;overscroll-behavior:none}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden;overscroll-behavior:none}
+.orb1{position:fixed;top:-20%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(232,99,122,0.08),transparent 70%);pointer-events:none;z-index:0;will-change:transform}
+.orb2{position:fixed;bottom:-20%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(110,231,183,0.06),transparent 70%);pointer-events:none;z-index:0;will-change:transform}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,14,0.97);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--serif);font-size:26px;font-style:italic;font-weight:600;color:var(--text)}
+.nav-cta{background:var(--rose);color:#fff;border:none;border-radius:8px;padding:10px 24px;font-family:var(--mono);font-size:11px;cursor:pointer;letter-spacing:0.05em;transition:all .2s}
+.nav-cta:hover{background:var(--rose-light);transform:translateY(-1px)}
+section{position:relative;z-index:1}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;gap:20px}
+.hero-tag{font-family:var(--mono);font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:0.2em;animation:fadeUp .8s .1s both}
+.hero h1{font-size:clamp(52px,11vw,130px);font-weight:300;font-style:italic;line-height:0.88;letter-spacing:-4px;animation:fadeUp .8s .3s both}
+.hero h1 em{color:var(--rose)}
+.hero-sub{font-size:clamp(15px,2vw,20px);font-weight:300;color:var(--muted);max-width:500px;line-height:1.8;animation:fadeUp .8s .5s both}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .7s both}
+.btn-primary{background:var(--rose);color:#fff;border:none;border-radius:10px;padding:16px 36px;font-family:var(--serif);font-style:italic;font-size:19px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--rose-light);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:16px 36px;font-family:var(--serif);font-style:italic;font-size:19px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.25);transform:translateY(-2px)}
+.phone-wrap{animation:fadeUp .8s .9s both;position:relative}
+.phone{width:210px;height:390px;background:linear-gradient(160deg,#1c1c28,#0f0f18);border:1.5px solid rgba(255,255,255,0.1);border-radius:32px;overflow:hidden;box-shadow:0 48px 96px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.07);margin:0 auto}
+.phone-inner{padding:12px 10px 0}
+.p-notch{width:70px;height:5px;background:rgba(255,255,255,0.08);border-radius:3px;margin:0 auto 10px}
+.p-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0 4px}
+.p-ttl{font-family:var(--serif);font-size:19px;font-style:italic;color:#f0ebe4}
+.p-stk{background:rgba(110,231,183,0.12);border:1px solid rgba(110,231,183,0.25);border-radius:7px;padding:5px 9px;text-align:center}
+.p-sn{display:block;font-family:var(--mono);font-size:15px;color:#6ee7b7;line-height:1}
+.p-sl{font-family:var(--mono);font-size:7px;color:#4a9a7a;text-transform:uppercase}
+.p-nav{display:flex;gap:3px;margin-bottom:7px}
+.p-nb{flex:1;padding:6px 3px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:5px;font-family:var(--mono);font-size:7px;color:rgba(255,255,255,0.35);text-align:center}
+.p-nb.on{background:rgba(232,99,122,0.14);border-color:rgba(232,99,122,0.35);color:#e8637a}
+.p-crd{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:9px;padding:9px;margin-bottom:6px}
+.p-ct{font-family:var(--mono);font-size:7px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.p-hbt{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:5px;margin-bottom:4px;font-family:var(--mono);font-size:8px}
+.p-hbt.done{background:rgba(110,231,183,0.08);border:1px solid rgba(110,231,183,0.18);color:#9de8ca}
+.p-hbt.todo{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.3)}
+.p-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:7px}
+.p-hbt.done .p-dot{background:#6ee7b7;color:#0a2a1a}
+.p-hbt.todo .p-dot{background:rgba(255,255,255,0.08)}
+.p-bar{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;margin-top:4px}
+.p-bar-fill{height:100%;background:#6ee7b7;border-radius:2px}
+.phone-glow{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:100px;height:50px;background:radial-gradient(circle,rgba(232,99,122,0.35),transparent 70%)}
+.features{padding:110px 24px;max-width:1080px;margin:0 auto}
+.s-tag{font-family:var(--mono);font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:14px}
+.s-title{font-size:clamp(34px,5vw,62px);font-weight:300;font-style:italic;line-height:1.05;letter-spacing:-1.5px;margin-bottom:56px}
+.s-title em{color:var(--rose)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;transition:all .3s;position:relative;overflow:hidden}
+.feat::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--rose-dim),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.feat:hover{border-color:rgba(232,99,122,0.3);transform:translateY(-3px)}
+.feat:hover::after{opacity:1}
+.feat-ico{font-size:26px;margin-bottom:14px}
+.feat-name{font-size:19px;font-weight:600;margin-bottom:7px}
+.feat-desc{font-size:14px;color:var(--muted);line-height:1.75;font-weight:300}
+.pricing{padding:110px 24px;max-width:860px;margin:0 auto;text-align:center}
+.pricing-sub{font-size:17px;color:var(--muted);font-weight:300;margin-bottom:56px;line-height:1.7}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pc{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px 30px;text-align:left;position:relative;transition:all .3s}
+.pc:hover{transform:translateY(-4px)}
+.pc.hot{border-color:rgba(232,99,122,0.45);background:linear-gradient(160deg,rgba(232,99,122,0.07),rgba(232,99,122,0.02))}
+.pc.hot::before{content:'most popular';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--rose);color:#fff;font-family:var(--mono);font-size:9px;padding:4px 16px;border-radius:20px;letter-spacing:0.12em;white-space:nowrap}
+.pc-tag{font-family:var(--mono);font-size:10px;color:var(--rose);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:10px}
+.pc-name{font-size:26px;font-weight:600;font-style:italic;margin-bottom:6px}
+.pc-price{font-family:var(--mono);font-size:52px;font-weight:300;color:var(--rose);line-height:1;margin-bottom:6px}
+.pc-price sup{font-size:22px;vertical-align:top;margin-top:10px;display:inline-block}
+.pc-note{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+.pc-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px}
+.pc-list li{font-size:14px;color:var(--dim);display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+.pc-list li::before{content:'✓';color:var(--green);flex-shrink:0;font-family:var(--mono);margin-top:1px}
+.pc-btn{width:100%;padding:15px;border-radius:10px;font-family:var(--serif);font-style:italic;font-size:17px;cursor:pointer;transition:all .2s;border:none}
+.pc-btn.solid{background:var(--rose);color:#fff}
+.pc-btn.solid:hover{background:var(--rose-light);transform:translateY(-2px)}
+.pc-btn.outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.pc-btn.outline:hover{border-color:rgba(255,255,255,0.3);transform:translateY(-2px)}
+.contact{padding:110px 24px;max-width:620px;margin:0 auto;text-align:center}
+.cform{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:44px 40px;margin-top:44px;text-align:left}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.fg label{font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:12px 15px;color:var(--text);font-family:var(--serif);font-size:16px;outline:none;transition:border-color .2s;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(232,99,122,0.5)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--dim)}
+.fg select{cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8a9a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.fg select option{background:#1a1a24}
+.fg textarea{min-height:100px;resize:vertical}
+.f-btn{width:100%;padding:16px;background:var(--rose);color:#fff;border:none;border-radius:10px;font-family:var(--serif);font-style:italic;font-size:18px;cursor:pointer;transition:all .2s;margin-top:6px}
+.f-btn:hover{background:var(--rose-light);transform:translateY(-2px)}
+.f-ok{display:none;text-align:center;padding:28px;font-size:18px;font-style:italic;color:var(--green);line-height:1.7}
+footer{text-align:center;padding:44px 24px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--dim);position:relative;z-index:1}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.tl-time{font-family:var(--mono);font-size:11px;color:var(--rose);letter-spacing:0.1em;margin-bottom:8px}
+.tl-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;transition:all .3s}
+.tl-card:hover{border-color:rgba(232,99,122,0.3);transform:translateX(4px)}
+.tl-card-inner{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.tl-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+.tl-title{font-size:18px;font-weight:600;margin-bottom:4px;color:var(--text)}
+.tl-desc{font-size:14px;color:var(--muted);line-height:1.7;font-weight:300}
+.tl-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tl-tag{font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:20px}
+.tl-tag.done{background:rgba(110,231,183,0.1);border:1px solid rgba(110,231,183,0.25);color:#6ee7b7}
+.tl-tag.stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--muted)}
+.tl-tag.pr{background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fbbf24}
+.tl-tag.streak{background:rgba(232,99,122,0.1);border:1px solid rgba(232,99,122,0.3);color:var(--rose)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(max-width:640px){
+  nav{padding:16px 20px}
+  .hero{padding:100px 20px 60px}
+  .price-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .cform{padding:28px 20px}
+  .features,.pricing,.contact{padding:72px 20px}
+}
+</style>
+</head>
+<body>
+<div class="orb1"></div>
+<div class="orb2"></div>
+
+<nav>
+  <div class="nav-logo">Rise</div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">get started</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">personal dashboard · built for your life</div>
+  <h1>your whole<br><em>life,</em><br>one app</h1>
+  <p class="hero-sub">A fully custom personal dashboard that tracks your fitness, habits, nutrition, wellness and daily routine — all in one beautiful app on your phone.</p>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="p-notch"></div>
+        <div class="p-hdr">
+          <div class="p-ttl">Rise</div>
+          <div class="p-stk"><span class="p-sn">12</span><span class="p-sl">streak</span></div>
+        </div>
+        <div class="p-nav">
+          <div class="p-nb on">today</div>
+          <div class="p-nb">fitness</div>
+          <div class="p-nb">food</div>
+          <div class="p-nb">journey</div>
+        </div>
+        <div class="p-crd">
+          <div class="p-ct">🎯 today's goals</div>
+          <div class="p-hbt done"><div class="p-dot">✓</div>Morning routine</div>
+          <div class="p-hbt done"><div class="p-dot">✓</div>Workout done</div>
+          <div class="p-hbt done"><div class="p-dot">✓</div>Meal prepped</div>
+          <div class="p-hbt todo"><div class="p-dot"></div>Evening skincare</div>
+          <div class="p-hbt todo"><div class="p-dot"></div>Journal</div>
+        </div>
+        <div class="p-crd">
+          <div class="p-ct">💧 water — 1.4L / 2L</div>
+          <div class="p-bar"><div class="p-bar-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+      <div class="phone-glow"></div>
+    </div>
+  </div>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#pricing">see pricing</a>
+    <a class="btn-ghost" href="#features">learn more</a>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="reveal">
+    <div class="s-tag">what's inside</div>
+    <h2 class="s-title">10 apps replaced<br><em>by just one</em></h2>
+  </div>
+  <div class="feat-grid">
+    <div class="feat reveal"><div class="feat-ico">💪</div><div class="feat-name">Fitness tracker app</div><div class="feat-desc">Structured multi-phase training with exercise demos, progressive overload and weekly check-ins.</div></div>
+    <div class="feat reveal"><div class="feat-ico">✅</div><div class="feat-name">Habit tracker app</div><div class="feat-desc">Morning routine, hygiene, home upkeep, social goals and personal growth — all tracked in one tap.</div></div>
+    <div class="feat reveal"><div class="feat-ico">🥗</div><div class="feat-name">Calorie & macro counter</div><div class="feat-desc">Quick-add foods, hit your daily targets and review your weekly nutrition averages automatically.</div></div>
+    <div class="feat reveal"><div class="feat-ico">📏</div><div class="feat-name">Body measurement tracker</div><div class="feat-desc">Log weight, measurements and lifts over time. Watch your body composition change with visual stats.</div></div>
+    <div class="feat reveal"><div class="feat-ico">📓</div><div class="feat-name">Mood & journal app</div><div class="feat-desc">A PIN-locked private space to log how you feel, daily reflections and personal notes.</div></div>
+    <div class="feat reveal"><div class="feat-ico">📝</div><div class="feat-name">Notes app</div><div class="feat-desc">Daily check-in notes, weekly wins and personal observations — all saved in one place.</div></div>
+    <div class="feat reveal"><div class="feat-ico">🍱</div><div class="feat-name">Meal planning app</div><div class="feat-desc">Plan your week, track grocery runs and check off meal prep so you always eat well without the scramble.</div></div>
+    <div class="feat reveal"><div class="feat-ico">🏋️</div><div class="feat-name">Workout log app</div><div class="feat-desc">Log every lift, track personal records and see your strength grow week over week.</div></div>
+    <div class="feat reveal"><div class="feat-ico">👯</div><div class="feat-name">Social planner app</div><div class="feat-desc">Schedule time with friends, plan dates and track social goals so relationships never get pushed aside.</div></div>
+    <div class="feat reveal"><div class="feat-ico">⏰</div><div class="feat-name">Reminder & routine app</div><div class="feat-desc">Daily check-in prompts and streaks keep you consistent without needing a separate reminder app.</div></div>
+  </div>
+</section>
+
+<!-- DEMO SECTION -->
+<section style="padding:110px 24px;max-width:900px;margin:0 auto;position:relative;z-index:1" id="demo">
+  <div class="reveal">
+    <div class="s-tag">a day with Rise</div>
+    <h2 class="s-title">fits into<br><em>your real life</em></h2>
+    <p style="font-size:17px;color:var(--muted);font-weight:300;margin-bottom:56px;line-height:1.8;max-width:500px">Rise works with you from the moment you wake up to the moment you wind down. Here's what a day looks like.</p>
+  </div>
+
+  <div class="reveal" id="timelineWrap" style="position:relative;padding-left:32px">
+
+    <!-- vertical line -->
+    <div style="position:absolute;left:10px;top:8px;bottom:8px;width:1.5px;background:linear-gradient(to bottom,var(--rose),rgba(232,99,122,0.1))"></div>
+
+    <!-- timeline items -->
+    <div class="tl-item reveal" style="margin-bottom:36px;position:relative">
+      <div class="tl-dot" style="position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(232,99,122,0.2)"></div>
+      <div class="tl-time">6:30 am</div>
+      <div class="tl-card">
+        <div class="tl-card-inner">
+          <div class="tl-icon">☀️</div>
+          <div>
+            <div class="tl-title">Morning check-in</div>
+            <div class="tl-desc">Open Rise, tick off your morning routine — teeth, face, make bed. Three taps and you're already winning the day.</div>
+          </div>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag done">✓ teeth brushed</span>
+          <span class="tl-tag done">✓ made bed</span>
+          <span class="tl-tag done">✓ skincare</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal" style="margin-bottom:36px;position:relative">
+      <div class="tl-dot" style="position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(232,99,122,0.2)"></div>
+      <div class="tl-time">8:00 am</div>
+      <div class="tl-card">
+        <div class="tl-card-inner">
+          <div class="tl-icon">🥗</div>
+          <div>
+            <div class="tl-title">Log breakfast</div>
+            <div class="tl-desc">Quick-add your breakfast in seconds. Rise tracks your calories and macros automatically — no manual math.</div>
+          </div>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag stat">487 kcal</span>
+          <span class="tl-tag stat">32g protein</span>
+          <span class="tl-tag stat">1,163 remaining</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal" style="margin-bottom:36px;position:relative">
+      <div class="tl-dot" style="position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(232,99,122,0.2)"></div>
+      <div class="tl-time">12:00 pm</div>
+      <div class="tl-card">
+        <div class="tl-card-inner">
+          <div class="tl-icon">💪</div>
+          <div>
+            <div class="tl-title">Gym session logged</div>
+            <div class="tl-desc">Hip thrust PR today. Log your lifts, track progressive overload week by week and watch your strength climb.</div>
+          </div>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag done">✓ workout done</span>
+          <span class="tl-tag stat">135 lbs hip thrust</span>
+          <span class="tl-tag pr">🏆 new PR</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal" style="margin-bottom:36px;position:relative">
+      <div class="tl-dot" style="position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(232,99,122,0.2)"></div>
+      <div class="tl-time">1:30 pm</div>
+      <div class="tl-card">
+        <div class="tl-card-inner">
+          <div class="tl-icon">🍱</div>
+          <div>
+            <div class="tl-title">Meal prep checked off</div>
+            <div class="tl-desc">Sundays you cook, all week you eat well. Rise reminds you to prep so you're never scrambling at 7pm.</div>
+          </div>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag done">✓ grains cooked</span>
+          <span class="tl-tag done">✓ veggies prepped</span>
+          <span class="tl-tag done">✓ lunches packed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal" style="margin-bottom:36px;position:relative">
+      <div class="tl-dot" style="position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(232,99,122,0.2)"></div>
+      <div class="tl-time">7:00 pm</div>
+      <div class="tl-card">
+        <div class="tl-card-inner">
+          <div class="tl-icon">👯</div>
+          <div>
+            <div class="tl-title">Social time logged</div>
+            <div class="tl-desc">Dinner with friends checked off. Rise tracks your social goals too — because balance is part of the plan.</div>
+          </div>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag done">✓ time with friends</span>
+          <span class="tl-tag stat">😊 mood: good</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal" style="margin-bottom:0;position:relative">
+      <div class="tl-dot" style="position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(232,99,122,0.2)"></div>
+      <div class="tl-time">10:00 pm</div>
+      <div class="tl-card">
+        <div class="tl-card-inner">
+          <div class="tl-icon">🌙</div>
+          <div>
+            <div class="tl-title">Evening wind-down</div>
+            <div class="tl-desc">Shower, skincare, brush teeth. Save your daily check-in and watch your streak tick up. Day 14. Keep going.</div>
+          </div>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag done">✓ shower</span>
+          <span class="tl-tag done">✓ evening routine</span>
+          <span class="tl-tag streak">🔥 day 14 streak</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="reveal" style="text-align:center;margin-top:64px">
+    <p style="font-size:16px;color:var(--muted);margin-bottom:20px;font-weight:300;font-style:italic">This could be your day. Every day.</p>
+    <a class="btn-primary" href="#pricing">get started →</a>
+  </div>
+</section>
+<section class="pricing" id="pricing">
+  <div class="reveal">
+    <div class="s-tag">why customers love Rise</div>
+    <h2 class="s-title">stop juggling<br><em>10 different apps</em></h2>
+    <p class="pricing-sub" style="margin-bottom:16px">Your fitness app doesn't talk to your habit tracker. Your calorie counter doesn't know about your mood. Your social planner is a sticky note. Rise replaces all of them — one app, everything connected.</p>
+    <p class="pricing-sub" style="margin-bottom:40px;font-style:italic;color:var(--rose);font-size:19px">"Rise is about rising to your full potential — not just in the gym, but in every part of your life."</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:80px" class="reveal">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">🎯</div>
+      <div style="font-size:17px;font-weight:600;margin-bottom:8px">100% built for you</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">Not a generic template. Every habit, goal and category is designed around your specific life — nobody else's.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">💸</div>
+      <div style="font-size:17px;font-weight:600;margin-bottom:8px">Pay once, own it forever</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">No monthly fees. No ads. No upsells. One payment and it's yours for life.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">🔒</div>
+      <div style="font-size:17px;font-weight:600;margin-bottom:8px">Your data stays private</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">Zero third-party tracking. PIN-locked journal. What you log is completely and only yours.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">⚡</div>
+      <div style="font-size:17px;font-weight:600;margin-bottom:8px">Takes 30 seconds a day</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">Tap your habits, log your food, save your check-in. No lengthy routines — just a quick daily win.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">☁️</div>
+      <div style="font-size:17px;font-weight:600;margin-bottom:8px">Syncs across all devices</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">Sign in with Google and your data is instantly live across your phone, tablet and computer.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+      <div style="font-size:32px;margin-bottom:12px">📱</div>
+      <div style="font-size:17px;font-weight:600;margin-bottom:8px">Installs on your home screen</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">Add to iPhone or Android home screen. Opens full screen like a native app — no browser bar ever.</div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="s-tag">pricing</div>
+    <h2 class="s-title">simple,<br><em>honest pricing</em></h2>
+    <p class="pricing-sub">Choose the ready-made template and make it yours, or let Rise build something completely custom for you from scratch.</p>
+  </div>
+  <div class="price-grid reveal">
+    <div class="pc">
+      <div class="pc-tag">template</div>
+      <div class="pc-name">Rise Starter</div>
+      <div class="pc-price"><sup>$</sup>29</div>
+      <div class="pc-note">A ready-to-deploy version of Rise. Customize the habits, goals and colors to fit your life.</div>
+      <ul class="pc-list">
+        <li>Full Rise dashboard — all 5 tabs</li>
+        <li>Installs on iPhone & Android</li>
+        <li>Google sync included</li>
+        <li>PIN-locked private journal</li>
+        <li>Deploy to Netlify in minutes</li>
+        <li>Setup guide included</li>
+      </ul>
+      <button class="pc-btn outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">get the template</button>
+    </div>
+    <div class="pc hot">
+      <div class="pc-tag">custom build</div>
+      <div class="pc-name">built for you</div>
+      <div class="pc-price"><sup>$</sup>299</div>
+      <div class="pc-note">Our team builds your personal dashboard from scratch, designed around your exact goals and routines.</div>
+      <ul class="pc-list">
+        <li>Everything in the template</li>
+        <li>Custom habits, goals & categories</li>
+        <li>Your branding & color scheme</li>
+        <li>Custom fitness or wellness plan</li>
+        <li>1-on-1 setup call with our team</li>
+        <li>2 rounds of revisions</li>
+        <li>30 days support from our team</li>
+      </ul>
+      <button class="pc-btn solid" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">book a custom build</button>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="s-tag">get started</div>
+    <h2 class="s-title">let's build<br><em>your dashboard</em></h2>
+  </div>
+  <div class="cform reveal">
+    <form id="contactForm" action="https://formspree.io/f/xaqpravb" method="POST">
+      <div class="f-row">
+        <div class="fg"><label>first name</label><input type="text" name="name" placeholder="your name" required></div>
+        <div class="fg"><label>email</label><input type="email" name="email" placeholder="you@email.com" required></div>
+      </div>
+      <div class="fg">
+        <label>what are you interested in?</label>
+        <select name="interested_in">
+          <option value="">choose one...</option>
+          <option value="template">Rise Starter template — $29</option>
+          <option value="custom">custom build — $299</option>
+          <option value="unsure">not sure yet, just curious</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>tell us about your goals</label>
+        <textarea name="message" placeholder="What do you want to track? Fitness, habits, nutrition, wellness? Any specific features you need?"></textarea>
+      </div>
+      <button type="submit" class="f-btn" id="fsubmit">send message →</button>
+    </form>
+    <div id="fok" style="display:none;text-align:center;padding:48px 24px">
+      <div style="width:56px;height:56px;background:rgba(110,231,183,0.1);border:1.5px solid rgba(110,231,183,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 24px">✓</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--rose);text-transform:uppercase;letter-spacing:0.2em;margin-bottom:14px">message received</div>
+      <div style="font-size:clamp(28px,5vw,42px);font-style:italic;font-weight:300;letter-spacing:-1px;margin-bottom:16px">thank <em style="color:var(--rose)">you!</em></div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;font-weight:300">Our team typically responds within<br><strong style="color:var(--text);font-weight:400">48 business hours.</strong></p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Rise · built with intention</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const btn = document.getElementById('fsubmit');
+  btn.textContent = 'sending...';
+  btn.disabled = true;
+
+  const data = new FormData(this);
+
+  fetch('https://formspree.io/f/xaqpravb', {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  })
+  .then(r => r.json())
+  .then(res => {
+    if(res.ok){
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('fok').style.display = 'block';
+    } else {
+      btn.textContent = 'send message →';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  })
+  .catch(() => {
+    btn.textContent = 'send message →';
+    btn.disabled = false;
+    alert('Something went wrong. Please try again.');
+  });
+});
+</script>
+</body>
+</html>
